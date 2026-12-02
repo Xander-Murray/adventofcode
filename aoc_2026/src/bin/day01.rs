@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::cmp::Reverse;
 
 fn part1(input: &[i64]) -> i64 {
-    // dictionary, as we see a number if its not in there we add it and increment the value to 1 
+    // dictionary, as we see a number if its not in there we add it and increment the value to 1
     // then we will sort and return the product of the top 3
     let mut counts: HashMap<i64, i64> = HashMap::new();
 
@@ -16,12 +16,11 @@ fn part1(input: &[i64]) -> i64 {
     let mut pairs: Vec<(i64, i64)> = counts.into_iter().collect();
     pairs.sort_unstable_by_key(|&(id, count)| (Reverse(count), Reverse(id)));
     pairs.iter().take(3).map(|&(id, _) | id).product()
-
 }
 
 fn part2(input: &[i64]) -> i64 {
     // dictionary, as we see a number if its not in there we add it and increment the value to 1 
-    // then we will sort and return the product of the top 3
+    // then we will sort and return the product of the bottom 3
     let mut counts: HashMap<i64, i64> = HashMap::new();
 
     for &id in input {
@@ -32,14 +31,12 @@ fn part2(input: &[i64]) -> i64 {
     let mut pairs: Vec<(i64, i64)> = counts.into_iter().collect();
     pairs.sort_unstable_by_key(|&(id, count)| (count, Reverse(id)));
     pairs.iter().take(3).map(|&(id, _) | id).product()
-
-
 }
 
 fn timed<T: std::fmt::Display>(label: &str, f: impl FnOnce() -> T) {
     let start = Instant::now();
     let result = f();
-println!("{label}: {result} ({:.3} ms)", start.elapsed().as_secs_f64() * 1000.0);
+    println!("{label}: {result} ({:.3} ms)", start.elapsed().as_secs_f64() * 1000.0);
 }
 
 fn parse(input: &str) -> Vec<i64> {
